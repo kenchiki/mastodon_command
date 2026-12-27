@@ -1,7 +1,9 @@
 module MastodonCommand
   module StatusesControllerPatch
     def create
-      status = MastodonCommand.convert_toot(status_params[:status])
+      status = status_params[:status]
+      status = MastodonCommand.convert_toot(status) unless status.nil?
+
       @status = PostStatusService.new.call(
         current_user.account,
         text: status,

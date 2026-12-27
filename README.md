@@ -1,12 +1,12 @@
 # MastodonCommand
 - おみくじ機能や大阪弁機能などをつけることができます。
-- ローカルでマストドンのバージョンv4.5.3にて動作を確認済み
+- Mastodon v5.0.4 の投稿コントローラでおみくじ変換を確認済み
 （このプログラムを使って問題が起こっても保証はできないので予めご了承ください🙇‍♂️）
 
 ## Installation
 
 ```ruby
-gem 'mastodon_command', '4.5.0'
+gem 'mastodon_command', '5.0.4'
 ```
 
 ## Usage
@@ -73,9 +73,11 @@ end
 
 ## Development
 
-After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake spec` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
+Run the specs with Docker Compose.
 
-To install this gem onto your local machine, run `bundle exec rake install`. To release a new version, update the version number in `version.rb`, and then run `bundle exec rake release`, which will create a git tag for the version, push git commits and tags, and push the `.gem` file to [rubygems.org](https://rubygems.org).
+```sh
+docker compose run --rm test
+```
 
 ## Contributing
 

@@ -1,0 +1,20 @@
+services:
+  test:
+    image: ruby:4.0.10
+    working_dir: /app
+    environment:
+      BUNDLER_VERSION: "2.7.2"
+    volumes:
+      - .:/app
+      - bundle:/usr/local/bundle
+    command:
+      - sh
+      - -ec
+      - |
+        gem list --installed --exact bundler --version "$$BUNDLER_VERSION" > /dev/null ||
+          gem install bundler --version "$$BUNDLER_VERSION" --no-document
+        bundle check || bundle install
+        exec bundle exec rake spec
+
+volumes:
+  bundle:

@@ -1,3 +1,3 @@
 module MastodonCommand
-  VERSION = '4.5.0'.freeze
+  VERSION = '5.0.4'.freeze
 end
